@@ -1,5 +1,7 @@
 # frontend-rutaexpress
 
+> Proyecto RutaExpress. Repositorio principal: [Cloud-Native-1](https://github.com/E1egant/Cloud-Native-1).
+
 Frontend de RutaExpress en React + Vite + TypeScript, con login de Azure AD mediante `@azure/msal-react`.
 
 ## Qué incluye
