@@ -1,9 +1,12 @@
 import { InteractionRequiredAuthError } from '@azure/msal-browser'
+import { DEV_AUTH, DEV_MOCK_API } from '../auth/devAuth'
 import { apiScopes, msalInstance } from '../auth/msalConfig'
+import { mockApi } from './mockApi'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
 
 async function accessToken(): Promise<string> {
+  if (DEV_AUTH) return 'dev-local-token'
   const account = msalInstance.getActiveAccount() ?? msalInstance.getAllAccounts()[0]
   if (!account) throw new Error('No hay sesión activa')
   try {
@@ -26,6 +29,7 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (DEV_MOCK_API) return mockApi<T>(path, init)
   const token = await accessToken()
   const response = await fetch(`${baseUrl}${path}`, {
     ...init,

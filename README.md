@@ -27,8 +27,29 @@ Copiar `.env.example` a `.env` y completar:
 ```bash
 npm install
 npm run dev     # http://localhost:5173
-npm test        # 10 pruebas (roles, ProtectedRoute, cliente HTTP con Bearer)
+npm test        # pruebas (roles, ProtectedRoute, cliente HTTP con Bearer)
 npm run build
 ```
+
+## Probar sin Azure AD ni backend (modo local)
+
+Para ver el front sin configurar Azure AD ni levantar el BFF/microservicios, crear
+`.env.development.local` (está en `.gitignore`) con:
+
+```env
+VITE_DEV_AUTH=true
+VITE_DEV_MOCK_API=true
+VITE_DEV_ROLES=Admin
+```
+
+- `VITE_DEV_AUTH=true` omite el login MSAL y entra directo como usuario local.
+- `VITE_DEV_MOCK_API=true` responde `/api/**` con datos simulados en memoria
+  (envíos, catálogo, reportería y auditoría), permitiendo crear envíos y cambiar estados.
+- `VITE_DEV_ROLES` acepta roles separados por coma (`Admin`, `Operador`, `Bodega`,
+  `Despachador`, `Cliente`, `Auditor`). Por defecto `Admin`, que ve todas las vistas.
+
+Usar `.env.development.local` y no `.env.local`, porque este último también lo carga
+Vitest y activaría el modo dev durante los tests. Con `VITE_DEV_AUTH=false` (o sin
+variables) la app vuelve a usar MSAL normalmente.
 
 Coordinación entre repos, contratos y reglas de trabajo: repositorio `Cloud-Native-1`.

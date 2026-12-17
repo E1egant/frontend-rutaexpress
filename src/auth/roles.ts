@@ -1,6 +1,7 @@
 import type { AccountInfo } from '@azure/msal-browser'
 import { useMsal } from '@azure/msal-react'
 import { useSyncExternalStore } from 'react'
+import { DEV_AUTH, devRoles } from './devAuth'
 
 export type Role = 'Admin' | 'Operador' | 'Bodega' | 'Despachador' | 'Cliente' | 'Auditor'
 
@@ -41,6 +42,7 @@ const subscribe = (l: () => void) => {
 export function useRoles(): Role[] {
   const { accounts } = useMsal()
   const fromAccessToken = useSyncExternalStore(subscribe, () => tokenRoles)
+  if (DEV_AUTH) return devRoles
   const fromIdToken = rolesOf(accounts[0] ?? null)
   return fromAccessToken.length ? fromAccessToken : fromIdToken
 }

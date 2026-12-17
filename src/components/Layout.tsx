@@ -1,5 +1,6 @@
 import { useMsal } from '@azure/msal-react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { DEV_AUTH, devAccount } from '../auth/devAuth'
 import { CATALOG_ROLES, SHIPMENT_ROLES, hasAnyRole, useRoles, type Role } from '../auth/roles'
 
 const links: { to: string; label: string; roles?: Role[] }[] = [
@@ -13,7 +14,7 @@ const links: { to: string; label: string; roles?: Role[] }[] = [
 export default function Layout() {
   const { instance, accounts } = useMsal()
   const roles = useRoles()
-  const account = accounts[0]
+  const account = DEV_AUTH ? devAccount : accounts[0]
 
   return (
     <div className="layout">
@@ -32,9 +33,13 @@ export default function Layout() {
         <div className="user">
           <div>{account?.name ?? account?.username}</div>
           <div>{roles.join(', ') || 'sin rol'}</div>
-          <button className="secondary" style={{ marginTop: '.5rem' }} onClick={() => instance.logoutRedirect()}>
-            Cerrar sesión
-          </button>
+          {DEV_AUTH ? (
+            <div style={{ marginTop: '.5rem' }}>Modo local (sin Azure AD)</div>
+          ) : (
+            <button className="secondary" style={{ marginTop: '.5rem' }} onClick={() => instance.logoutRedirect()}>
+              Cerrar sesión
+            </button>
+          )}
         </div>
       </nav>
       <main className="content">
